@@ -230,6 +230,13 @@
     .section-header {
       margin-bottom: 20px;
     }
+    .section-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
     h2 {
       font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
       font-size: 1.7rem;
@@ -241,6 +248,69 @@
       margin: 0;
       color: var(--muted);
       font-size: 0.96rem;
+    }
+
+    /* Scholar badge */
+    .scholar-badge {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 16px;
+      background: linear-gradient(180deg, #fbf9ff 0%, #f4effa 100%);
+      border: 1px solid #ddd1ec;
+      border-radius: 12px;
+      text-decoration: none;
+      color: inherit;
+      min-width: 240px;
+      box-shadow: 0 2px 6px rgba(75, 50, 120, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .scholar-badge:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(75, 50, 120, 0.09);
+      color: inherit;
+    }
+    .scholar-badge-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #4f3d74;
+    }
+    .scholar-badge-top svg {
+      width: 18px;
+      height: 18px;
+      fill: #6b4fa3;
+      flex: 0 0 auto;
+    }
+    .scholar-stats {
+      display: flex;
+      gap: 20px;
+    }
+    .scholar-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 72px;
+    }
+    .scholar-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #7a6a92;
+    }
+    .scholar-value {
+      font-size: 1.45rem;
+      line-height: 1.1;
+      font-weight: 700;
+      color: #3d2f5e;
+      font-variant-numeric: tabular-nums;
+    }
+    .scholar-updated {
+      font-size: 0.72rem;
+      color: #7f758f;
     }
     p { margin: 0 0 14px; }
     p:last-child { margin-bottom: 0; }
@@ -536,6 +606,10 @@
             <div class="hero-actions">
               <a class="btn btn-primary" href="CV.pdf" target="_blank" rel="noopener">Download CV</a>
               <a class="btn btn-outline" href="mailto:tranhuong.giangpham@phd.unipi.it">Email me</a>
+              <a class="icon-link" href="https://scholar.google.com/citations?user=hmvDQNQAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar profile">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Zm0 14L5 13.09V16c0 1.66 3.13 3 7 3s7-1.34 7-3v-2.91L12 17Z"/></svg>
+                <span>Google Scholar</span>
+              </a>
               <a class="icon-link" href="https://github.com/giangpth" target="_blank" rel="noopener" aria-label="GitHub profile">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.83 1.23 1.83 1.23 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.31-5.47-1.34-5.47-5.95 0-1.31.47-2.39 1.23-3.23-.12-.3-.53-1.53.12-3.18 0 0 1-.32 3.3 1.23a11.44 11.44 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.65 1.65.24 2.88.12 3.18.77.84 1.23 1.92 1.23 3.23 0 4.62-2.81 5.64-5.49 5.94.43.37.82 1.1.82 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .5Z"/></svg>
                 <span>GitHub</span>
@@ -610,9 +684,22 @@
 
       <section id="publications">
         <div class="section-card">
-          <div class="section-header">
-            <h2>Publications</h2>
-            <p class="section-lead">Selected publications and manuscripts. See my CV for the full list.</p>
+          <div class="section-header section-header-row">
+            <div>
+              <h2>Publications</h2>
+              <p class="section-lead">Selected publications and manuscripts. See my CV for the full list.</p>
+            </div>
+            <a class="scholar-badge" href="https://scholar.google.com/citations?user=hmvDQNQAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar metrics">
+              <span class="scholar-badge-top">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Zm0 14L5 13.09V16c0 1.66 3.13 3 7 3s7-1.34 7-3v-2.91L12 17Z"/></svg>
+                <span>Google Scholar</span>
+              </span>
+              <span class="scholar-stats">
+                <span class="scholar-stat"><span class="scholar-label">Citations</span><span class="scholar-value" id="scholar-citations">22</span></span>
+                <span class="scholar-stat"><span class="scholar-label">h-index</span><span class="scholar-value" id="scholar-hindex">3</span></span>
+              </span>
+              <span class="scholar-updated" id="scholar-updated">Updated from Google Scholar</span>
+            </a>
           </div>
           <ul class="pub-list">
             <li class="pub">
@@ -734,12 +821,14 @@
               <a href="mailto:giangphamtranhuong@gmail.com" style="font-size:0.86rem; color:#655a75;">giangphamtranhuong@gmail.com</a>
             </div>
             <div class="contact-item">
-              <span class="contact-label">GitHub</span>
-              <a href="https://github.com/giangpth" target="_blank" rel="noopener">github.com/giangpth</a>
+              <span class="contact-label">Profiles</span>
+              <a href="https://scholar.google.com/citations?user=hmvDQNQAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a><br>
+              <a href="https://github.com/giangpth" target="_blank" rel="noopener">GitHub</a><br>
+              <a href="https://www.linkedin.com/in/giangphamtranhuong/" target="_blank" rel="noopener">LinkedIn</a>
             </div>
             <div class="contact-item">
-              <span class="contact-label">LinkedIn</span>
-              <a href="https://www.linkedin.com/in/giangphamtranhuong/" target="_blank" rel="noopener">linkedin.com/in/giangphamtranhuong</a>
+              <span class="contact-label">Location</span>
+              <span>Department of Computer Science<br>University of Pisa, Italy</span>
             </div>
           </div>
         </div>
@@ -756,5 +845,110 @@
     </div>
   </footer>
 
+  <script>
+    (function () {
+      var SCHOLAR_USER = 'hmvDQNQAAAAJ';
+      var PROFILE_URL = 'https://scholar.google.com/citations?user=' + SCHOLAR_USER + '&hl=en';
+      var LOCAL_DATA_URL = 'data/scholar.json';
+      var CACHE_KEY = 'scholar_metrics_' + SCHOLAR_USER;
+      var CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
+
+      function setMetrics(data) {
+        if (!data) return;
+        var c = document.getElementById('scholar-citations');
+        var h = document.getElementById('scholar-hindex');
+        var u = document.getElementById('scholar-updated');
+        if (c && data.citations != null) c.textContent = data.citations;
+        if (h && data.hindex != null) h.textContent = data.hindex;
+        if (u) {
+          if (data.updated) {
+            var d = new Date(data.updated + 'T00:00:00Z');
+            if (!isNaN(d.getTime())) {
+              u.textContent = 'Updated ' + d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+              return;
+            }
+          }
+          if (data.fetchedAt) {
+            var d2 = new Date(data.fetchedAt);
+            u.textContent = 'Updated ' + d2.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+          }
+        }
+      }
+
+      function readCache() {
+        try {
+          var raw = localStorage.getItem(CACHE_KEY);
+          if (!raw) return null;
+          var parsed = JSON.parse(raw);
+          if (!parsed || !parsed.fetchedAt) return null;
+          if (Date.now() - parsed.fetchedAt > CACHE_TTL_MS) return { stale: parsed };
+          return { fresh: parsed };
+        } catch (e) { return null; }
+      }
+
+      function writeCache(data) {
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (e) {}
+      }
+
+      function parseMetrics(html) {
+        // Matches the Scholar stats table cells: Citations / h-index / i10-index (All column)
+        var m = html.match(/Citations<\/a><\/td><td class=\"gsc_rsb_std\">(\d+)<\/td>[\s\S]*?h-index<\/a><\/td><td class=\"gsc_rsb_std\">(\d+)<\/td>/i);
+        if (m) return { citations: Number(m[1]), hindex: Number(m[2]), fetchedAt: Date.now() };
+        // Fallback: collect gsc_rsb_std values in order (all, recent, all, recent, ...)
+        var nums = [];
+        var re = /gsc_rsb_std\">(\d+)<\/td>/g;
+        var n;
+        while ((n = re.exec(html)) !== null) nums.push(Number(n[1]));
+        if (nums.length >= 3) return { citations: nums[0], hindex: nums[2], fetchedAt: Date.now() };
+        return null;
+      }
+
+      function fetchLocalMetrics() {
+        // Primary source: data/scholar.json, kept up to date by a GitHub Action.
+        return fetch(LOCAL_DATA_URL, { cache: 'no-store' })
+          .then(function (r) { if (!r.ok) throw new Error('bad status'); return r.json(); })
+          .then(function (d) {
+            if (!d || d.citations == null || d.h_index == null) throw new Error('bad data');
+            return { citations: d.citations, hindex: d.h_index, updated: d.updated || null, source: 'local' };
+          })
+          .catch(function () { return null; });
+      }
+
+      function fetchLiveMetrics() {
+        // Best-effort live refresh (may be blocked by CORS/Scholar). Falls back silently.
+        var proxies = [
+          'https://api.allorigins.win/raw?url=' + encodeURIComponent(PROFILE_URL),
+          'https://cors.isomorphic-git.org/' + PROFILE_URL
+        ];
+        function tryProxy(i) {
+          if (i >= proxies.length) return Promise.resolve(null);
+          return fetch(proxies[i], { cache: 'no-store' })
+            .then(function (r) { if (!r.ok) throw new Error('bad status'); return r.text(); })
+            .then(function (html) {
+              var data = parseMetrics(html);
+              if (data) return data;
+              throw new Error('parse failed');
+            })
+            .catch(function () { return tryProxy(i + 1); });
+        }
+        return tryProxy(0);
+      }
+
+      // 1) Load local JSON (reliable, updated by GitHub Action)
+      fetchLocalMetrics().then(function (local) {
+        if (local) {
+          setMetrics(local);
+          return;
+        }
+        // 2) Fallback to cached/live values if local file is unavailable
+        var cached = readCache();
+        if (cached && cached.fresh) { setMetrics(cached.fresh); return; }
+        if (cached && cached.stale) { setMetrics(cached.stale); }
+        return fetchLiveMetrics().then(function (data) {
+          if (data) { writeCache(data); setMetrics(data); }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
