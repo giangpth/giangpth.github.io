@@ -3,187 +3,758 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Giang Pham | PhD Student in Computer Science</title>
+  <meta name="description" content="Giang Pham - Research Fellow and PhD in Computer Science at the University of Pisa. Research on Boolean networks, Shapley values, and computational biology.">
+  <title>Giang Pham | Computer Science Researcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #fbf9fd;
+      --bg-soft: #f3eff8;
+      --surface: #ffffff;
+      --surface-alt: #faf8fc;
+      --text: #2f2640;
+      --muted: #655a75;
+      --primary: #6b4fa3;
+      --primary-dark: #543c86;
+      --primary-light: #ece5f6;
+      --border: #e6deef;
+      --shadow: 0 10px 30px rgba(58, 39, 92, 0.08);
+      --radius: 14px;
+      --maxw: 980px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: Arial, sans-serif;
-      color:#4a3b6a;
       margin: 0;
-      padding: 0;
-      background: linear-gradient(135deg, #e3d7ff, #d1c4e9);
-    }
-    header, section, footer {
-      max-width: 800px;
-      margin: 20px auto;
-      padding: 20px;
-      background-color: #ffffff;
-      border-radius: 8px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 500px at 10% -10%, #efe7fa 0%, transparent 70%),
+        radial-gradient(900px 400px at 100% 0%, #f3ecfb 0%, transparent 70%),
+        var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
-    header {
-      text-align: center;
-      padding-top: 50px;
-      border-bottom: 2px solid #b39ddb;
+    a { color: var(--primary-dark); }
+    a:hover { color: var(--primary); }
+
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 24px;
     }
 
+    /* Top nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: saturate(140%) blur(10px);
+      background: rgba(251, 249, 253, 0.88);
+      border-bottom: 1px solid rgba(230, 222, 239, 0.7);
+    }
+    .topbar-inner {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-size: 1.02rem;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      justify-content: flex-end;
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav a:hover {
+      color: var(--primary-dark);
+      border-bottom-color: #cdbbe6;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 28px;
+    }
+    .hero-card {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 36px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 36px;
+      box-shadow: var(--shadow);
+    }
+    .profile-photo {
+      width: 180px;
+      height: 180px;
+      border-radius: 22px;
+      object-fit: cover;
+      object-position: center 18%;
+      border: 4px solid #f2ecf9;
+      box-shadow: 0 8px 20px rgba(75, 50, 120, 0.13);
+      background: #e9e1f3;
+      display: block;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
     h1 {
-      font-size: 2.5em;
-      color: #673ab7;
-      font-weight: bold;
-      margin: 0;
+      font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+      font-size: 2.7rem;
+      line-height: 1.15;
+      margin: 0 0 10px;
+      color: #2a1f3d;
+      letter-spacing: -0.01em;
     }
-    .profile-image {
-      width: 150px;
-      height: 150px;
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin: 0 0 18px;
+      max-width: 700px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin: 0 0 22px;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .hero-meta li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-meta .dot {
+      width: 4px;
+      height: 4px;
+      background: #b9a6d8;
       border-radius: 50%;
-      margin-top: 10px;
-      border: 3px solid #673ab7;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      flex: 0 0 auto;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(107, 79, 163, 0.22);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary-dark);
+      border-color: #d6c9e8;
+    }
+    .btn-outline:hover {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+    .icon-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 8px 2px;
+      margin-left: 6px;
+    }
+    .icon-link:hover { color: var(--primary-dark); }
+    .icon-link svg { width: 18px; height: 18px; fill: currentColor; flex: 0 0 auto; }
+
+    /* Sections */
+    section {
+      padding: 22px 0;
+    }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px 32px;
+      box-shadow: 0 2px 8px rgba(58, 39, 92, 0.03);
+    }
+    .section-header {
+      margin-bottom: 20px;
     }
     h2 {
-      color: #5e35b1;
-      border-bottom: 2px solid #d1c4e9;
-      padding-bottom: 5px;
-      font-weight: 600;
+      font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+      font-size: 1.7rem;
+      color: #2f2342;
+      margin: 0 0 6px;
+      letter-spacing: -0.01em;
     }
-    nav {
-      margin-top: 10px;
+    .section-lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
     }
-    nav a {
-      margin: 10px 10px;
-      padding: 8px 12px;
-      text-decoration: none;
-      color: #512da8;
-      border-radius: 5px;
-      transition: background-color 0.3s;
+    p { margin: 0 0 14px; }
+    p:last-child { margin-bottom: 0; }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
     }
-    nav a:hover {
-      background-color: #ede7f6;
-    }
-    section {
-      padding: 20px 20px;
-      line-height: 1.6;
-    }
-    ul {
-      list-style-type: none;
+    .about-text p { color: #3f3552; font-size: 1.0rem; }
+    .fact-list {
+      list-style: none;
+      margin: 0;
       padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    ul li {
-      background-color: #d1c4e9;
-      margin: 10px 10px;
-      padding: 15px;
-      border-radius: 6px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    .fact-list li {
+      padding: 14px 16px;
+      background: var(--bg-soft);
+      border-radius: 10px;
+      border: 1px solid #ebe4f3;
     }
-    a.download-btn, a.email-link, a.link {
+    .fact-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #7a6a92;
+      margin-bottom: 4px;
+    }
+    .fact-value {
+      font-size: 0.92rem;
+      color: var(--text);
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    /* Research tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .tag {
       display: inline-block;
-      padding: 5px 5px;
-      margin-top: 5px;
-      color: white;
-      background-color: #9575cd;
-      border-radius: 5px;
+      padding: 7px 14px;
+      background: #f4effa;
+      color: #5a4485;
+      border: 1px solid #e7ddf3;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+    /* Publications */
+    .pub-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .pub {
+      padding: 22px 22px;
+      border: 1px solid #eae3f2;
+      border-radius: 12px;
+      background: var(--surface-alt);
+    }
+    .pub-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+    .pub-type {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: #efe8f8;
+      color: #624b8e;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .pub-type.review { background: #eef2fb; color: #4f6494; }
+    .pub-type.preprint { background: #f6f0ea; color: #7a5a45; }
+    .pub-title {
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: #2f2442;
+      line-height: 1.45;
+      margin: 0;
+    }
+    .pub-authors {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 6px 0 4px;
+    }
+    .pub-authors strong { color: #4a3f5d; font-weight: 600; }
+    .pub-venue {
+      color: #5a506a;
+      font-size: 0.9rem;
+      margin: 0 0 10px;
+    }
+    .pub-venue em { color: #4f4563; }
+    .pub-desc {
+      font-size: 0.92rem;
+      color: #5f556f;
+      margin: 10px 0 0;
+      line-height: 1.7;
+    }
+    .pub-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-top: 12px;
+    }
+    .pub-links a {
+      font-size: 0.86rem;
+      font-weight: 600;
       text-decoration: none;
-      font-weight: bold;
-      transition: background-color 0.3s;
+      color: var(--primary-dark);
+      border-bottom: 1px solid #d8cceb;
+      padding-bottom: 1px;
     }
-    a.download-btn:hover, a.email-link:hover, a.link:hover {
-      background-color:#7e57c2;
+    .pub-links a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
     }
+
+    /* Projects */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .project {
+      padding: 22px;
+      border: 1px solid #eae3f2;
+      border-radius: 12px;
+      background: #fcfbfe;
+    }
+    .project h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      color: #2f2442;
+    }
+    .project p {
+      font-size: 0.9rem;
+      color: #5f556f;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+    .project a {
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--primary-dark);
+    }
+    .project a:hover { text-decoration: underline; }
+
+    /* CV / contact */
+    .cv-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .cv-row p { margin: 0; color: var(--muted); max-width: 620px; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .contact-item {
+      padding: 18px;
+      background: var(--bg-soft);
+      border: 1px solid #ebe4f3;
+      border-radius: 10px;
+      min-width: 0;
+    }
+    .contact-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #7a6a92;
+      margin-bottom: 6px;
+    }
+    .contact-item a {
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.92rem;
+      word-break: break-word;
+    }
+    .contact-item a:hover { text-decoration: underline; }
+    .contact-item span {
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    /* Footer */
     footer {
-      text-align: center;
-      font-size: 0.9em;
-      color:  #6a1b9a;
-      padding: 20px;
-      border-top: 1px solid #d1c4e9;
+      padding: 36px 0 48px;
+      color: #7a708a;
+      font-size: 0.88rem;
     }
-    footer p {
-      margin: 5px 5px;
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+    .footer-inner p { margin: 0; }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 28px 24px;
+      }
+      .profile-photo {
+        width: 150px;
+        height: 150px;
+      }
+      .about-grid { grid-template-columns: 1fr; }
+      .project-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .nav { justify-content: flex-start; }
+      h1 { font-size: 2.2rem; }
+      .section-card { padding: 24px 20px; }
+      .pub-top { flex-direction: column-reverse; align-items: flex-start; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .icon-link { margin-left: 0; }
     }
   </style>
 </head>
 <body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">Giang Pham</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#projects">Projects</a>
+        <a href="#cv">CV</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
 
-<header>
-  <h1>Giang Pham</h1>
-  <img src="pic.jpg" alt="Giang Pham's Profile Picture" class="profile-image">
-  <p>PhD Student in Computer Science, Cycle 38, University of Pisa</p>
-  <nav>
-    <a href="#about">About Me</a>
-    <a href="#research">Research</a>
-    <a href="#publications">Publications</a>
-    <a href="#cv">CV</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
+  <main id="top">
+    <div class="wrap">
+      <header class="hero">
+        <div class="hero-card">
+          <img src="pic.png" alt="Portrait of Giang Pham" class="profile-photo" width="180" height="180">
+          <div class="hero-text">
+            <span class="eyebrow">Computer Science &middot; Computational Biology</span>
+            <h1>Giang Pham</h1>
+            <p class="subtitle">
+              Research Fellow at the University of Pisa. I work on explainable node-importance methods for Boolean models of gene regulatory networks and on biomedical knowledge graphs.
+            </p>
+            <ul class="hero-meta">
+              <li><span class="dot" aria-hidden="true"></span>PhD in Computer Science, University of Pisa</li>
+              <li><span class="dot" aria-hidden="true"></span>Department of Computer Science</li>
+              <li><span class="dot" aria-hidden="true"></span>Pisa, Italy</li>
+            </ul>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="CV.pdf" target="_blank" rel="noopener">Download CV</a>
+              <a class="btn btn-outline" href="mailto:tranhuong.giangpham@phd.unipi.it">Email me</a>
+              <a class="icon-link" href="https://github.com/giangpth" target="_blank" rel="noopener" aria-label="GitHub profile">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.83 1.23 1.83 1.23 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.31-5.47-1.34-5.47-5.95 0-1.31.47-2.39 1.23-3.23-.12-.3-.53-1.53.12-3.18 0 0 1-.32 3.3 1.23a11.44 11.44 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.65 1.65.24 2.88.12 3.18.77.84 1.23 1.92 1.23 3.23 0 4.62-2.81 5.64-5.49 5.94.43.37.82 1.1.82 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .5Z"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a class="icon-link" href="https://www.linkedin.com/in/giangphamtranhuong/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.86-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.64-1.86 3.37-1.86 3.61 0 4.27 2.37 4.27 5.45v6.3ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM3.56 20.45h3.56V9H3.56v11.45Z"/></svg>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
 
-<section id="about">
-  <h2>About Me</h2>
-  <p>Welcome! I'm Giang Pham, a PhD student in computer science specializing in Computational Biology. 
-    My research focuses on modeling and analyzing biological systems, 
-    with a current emphasis on assessing gene importance within Boolean networks.</p>
-</section>
+      <section id="about">
+        <div class="section-card">
+          <div class="section-header">
+            <h2>About</h2>
+          </div>
+          <div class="about-grid">
+            <div class="about-text">
+              <p>
+                I am a computer science researcher based at the University of Pisa, where I recently completed my PhD (with honours). My work sits at the intersection of computational systems biology, network analysis, and explainable methods.
+              </p>
+              <p>
+                During my PhD, I developed Shapley value-based measures to quantify the importance of nodes in Boolean models of gene regulatory networks, with a focus on scalable, target-specific estimators. I am currently a research fellow in the Department of Computer Science, working on literature-derived knowledge graphs for rare diseases within the MEDICA and PAN-HUB projects.
+              </p>
+              <p>
+                Before my PhD, I worked as a Computer Vision Engineer at Viettel R&amp;D Institute and completed an MSc in Computer Science at the University of Pisa.
+              </p>
+            </div>
+            <aside>
+              <ul class="fact-list">
+                <li>
+                  <span class="fact-label">Current role</span>
+                  <span class="fact-value">Research Fellow, University of Pisa</span>
+                </li>
+                <li>
+                  <span class="fact-label">Research areas</span>
+                  <span class="fact-value">Boolean networks, gene regulatory networks, Shapley values, knowledge graphs</span>
+                </li>
+                <li>
+                  <span class="fact-label">Education</span>
+                  <span class="fact-value">PhD in Computer Science (cum laude), University of Pisa</span>
+                </li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section id="research">
+        <div class="section-card">
+          <div class="section-header">
+            <h2>Research</h2>
+            <p class="section-lead">Methods for understanding which components matter in complex biological systems.</p>
+          </div>
+          <p>
+            My main research focus is the assessment of node importance in Boolean networks, a common formalism for modeling gene regulatory dynamics. I use cooperative game theory, in particular the Shapley value, to measure how much each gene contributes to the behavior of a target component under different environmental conditions.
+          </p>
+          <p>
+            A key part of this work is making these explanations practical: I design propagation-based algorithms that avoid exhaustive simulations, making Shapley-based analysis scalable to larger biological models. More broadly, I am interested in biomedical text mining and knowledge-graph construction for rare diseases, as well as deep learning for protein&ndash;protein interaction prediction.
+          </p>
+          <div class="tags" aria-label="Research topics">
+            <span class="tag">Boolean networks</span>
+            <span class="tag">Gene regulatory networks</span>
+            <span class="tag">Shapley value</span>
+            <span class="tag">Network analysis</span>
+            <span class="tag">Knowledge graphs</span>
+            <span class="tag">Computational biology</span>
+          </div>
+        </div>
+      </section>
 
-<section id="research">
-  <h2>Research</h2>
-  <p>My current research explores the application of Shapley values to analyze Boolean networks. 
-    This work aims to measure the importance of internal nodes within these networks relative to a target node, 
-    across diverse environmental conditions represented by different sets of input factors.</p>
-</section>
+      <section id="publications">
+        <div class="section-card">
+          <div class="section-header">
+            <h2>Publications</h2>
+            <p class="section-lead">Selected publications and manuscripts. See my CV for the full list.</p>
+          </div>
+          <ul class="pub-list">
+            <li class="pub">
+              <div class="pub-top">
+                <h3 class="pub-title">A propagation-based approach to computing target-specific Shapley value in Boolean networks</h3>
+                <span class="pub-type preprint">Manuscript</span>
+              </div>
+              <p class="pub-authors"><strong>G. Pham</strong>, S. G. Galfr&egrave;, P. Milazzo</p>
+              <p class="pub-venue">Under review (in revision), <em>IEEE/ACM Transactions on Computational Biology and Bioinformatics</em></p>
+              <p class="pub-desc">Proposes the Knock-out and Knock-in Shapley values for target-specific node importance in Boolean networks, together with a propagation method that avoids one simulation per node. Exact on acyclic networks and evaluated on 20 Cell Collective benchmark models.</p>
+            </li>
 
-<section id="publications">
-  <h2>Publications</h2>
-  <ul>
-    <li><strong>Gene importance assessment based on shapley value for boolean networks: 
-        Validation and scalability analysis</strong>
-         - In proc. of 12th Int. Symposium “From Data to Models and back (DataMod 2024)”, 
-        Lecture Notes in Computer Science, Springer, in press.
-        <em>Boolean networks offer a powerful framework for modeling gene interactions, 
-            providing valuable insights into cellular behavior and disease mechanisms. 
-            Identifying key genes is critical for advancing scientific understanding and drug development, 
-            but the complexity of biological networks often requires extensive simulations that are difficult to interpret.
+            <li class="pub">
+              <div class="pub-top">
+                <h3 class="pub-title">A comprehensive review of the use of Shapley value to assess node importance in the analysis of biological networks</h3>
+                <span class="pub-type review">Review</span>
+              </div>
+              <p class="pub-authors"><strong>G. Pham</strong>, P. Milazzo</p>
+              <p class="pub-venue"><em>Computer Methods and Programs in Biomedicine Update</em>, 7 (2025), 100185</p>
+              <p class="pub-desc">A review of non-trivial uses of the Shapley value in biological network analysis, identifying six method families from 357 search results (2004&ndash;2024).</p>
+              <div class="pub-links">
+                <a href="https://doi.org/10.1016/j.cmpbup.2025.100185" target="_blank" rel="noopener">DOI / Open access</a>
+              </div>
+            </li>
 
-            This paper investigates a novel approach for evaluating gene importance within Boolean networks, 
-            using Shapley values from cooperative game theory. 
-            The method quantifies each gene's contribution to overall network behavior, yielding a metric for gene importance.
-            
-            We demonstrate the method’s effectiveness using a case study on the CD4+ T cell differentiation model, 
-            validating our predictions against established literature. 
-            Additionally, we compare this approach with traditional network analysis metrics to highlight its advantages. 
-            We further evaluate the method’s scalability across six models of different sizes, 
-            concluding that it is particularly well-suited for small to medium-scale networks. 
-            Lastly, we explore potential improvements through the application of network propagation techniques.</em>
-    </li>
+            <li class="pub">
+              <div class="pub-top">
+                <h3 class="pub-title">Gene importance assessment based on Shapley value for Boolean networks: validation and scalability analysis</h3>
+                <span class="pub-type">Conference</span>
+              </div>
+              <p class="pub-authors"><strong>G. Pham</strong>, P. Milazzo</p>
+              <p class="pub-venue">From Data to Models and Back (DataMod 2024), <em>Lecture Notes in Computer Science</em>, vol. 15556, Springer, 2025, pp. 19&ndash;33</p>
+              <p class="pub-desc">Validates the knock-out Shapley value on a 38-node CD4+ T cell differentiation model against the literature, compares it with degree, betweenness and PageRank, and evaluates scalability on six models.</p>
+              <div class="pub-links">
+                <a href="https://doi.org/10.1007/978-3-031-87908-1_2" target="_blank" rel="noopener">DOI</a>
+              </div>
+            </li>
 
-    <li><strong>Preliminary results on Shapley value notions and propagation methods for boolean networks</strong>
-         - In proc. of 11th Int. Symposium “From Data to Models and back (DataMod 2023)”,
-        Lecture Notes in Computer Science, Springer, in press.
-        <em>The Shapley value is a concept in coalition game theory, with applications extending across various fields, including computational biology. 
-            In this domain, the Shapley value is primarily used to assess the importance of nodes within biological networks. 
-            In this study, we tackle the problem of evaluating the significance of nodes in gene regulatory networks modeled as Boolean networks. 
-            We introduce two game settings for Boolean networks, along with three different notions of the Shapley value. 
-            Furthermore, we present preliminary results on a propagation method that enables the Shapley value to be 
-            extended from one set of nodes to others within the network.</em>
-    </li>
-  </ul>
-</section>
+            <li class="pub">
+              <div class="pub-top">
+                <h3 class="pub-title">Preliminary results on Shapley value notions and propagation methods for Boolean networks</h3>
+                <span class="pub-type">Conference</span>
+              </div>
+              <p class="pub-authors"><strong>G. Pham</strong>, P. Milazzo</p>
+              <p class="pub-venue">From Data to Models and Back (DataMod 2023), <em>Lecture Notes in Computer Science</em>, vol. 14618, Springer, 2025, pp. 90&ndash;112</p>
+              <p class="pub-desc">Introduces game settings and Shapley value notions for Boolean networks, and presents preliminary results on a propagation method for extending node-importance values across the network.</p>
+              <div class="pub-links">
+                <a href="https://doi.org/10.1007/978-3-031-87217-4_5" target="_blank" rel="noopener">DOI</a>
+              </div>
+            </li>
 
-<section id="cv">
-  <h2>CV</h2>
-  <a href="CV.pdf" download class="download-btn">Download my CV</a>
-</section>
+            <li class="pub">
+              <div class="pub-top">
+                <h3 class="pub-title">Knowledge graph extraction from biomedical literature for alkaptonuria rare disease</h3>
+                <span class="pub-type preprint">Manuscript</span>
+              </div>
+              <p class="pub-authors"><strong>G. Pham</strong>, R. Finetti, C. Graziani, B. Roncaglia, A. Bendjeddou, L. Brodo, S. Brunetti, M. Falaschi, S. Forti, S. G. Galfr&egrave;, P. Milazzo, C. Priami, A. Santucci, O. Spiga, A. S&icirc;rbu</p>
+              <p class="pub-venue">Submitted to <em>IEEE Journal of Biomedical and Health Informatics</em></p>
+              <p class="pub-desc">A literature-mining method based on PubTator3 that builds knowledge graphs for rare diseases, applied to alkaptonuria and validated against STRING, DGIdb and KEGG, with drug-repurposing hypotheses.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section id="projects">
+        <div class="section-card">
+          <div class="section-header">
+            <h2>Software &amp; Projects</h2>
+            <p class="section-lead">Tools and resources developed as part of my research.</p>
+          </div>
+          <div class="project-grid">
+            <article class="project">
+              <h3>shapley-bn</h3>
+              <p>Python implementation of the Knock-out/Knock-in Shapley values and the propagation method for node importance in Boolean networks.</p>
+              <a href="https://unipisa.github.io/shapley-bn/" target="_blank" rel="noopener">View project &rarr;</a>
+            </article>
+            <article class="project">
+              <h3>Alkaptonuria Knowledge Graphs</h3>
+              <p>Analysis code, knowledge graph datasets (JSON), functional enrichment results, and interactive visualisations for alkaptonuria.</p>
+              <a href="https://giangpth.github.io/Alkaptonuria/" target="_blank" rel="noopener">View project &rarr;</a>
+            </article>
+            <article class="project">
+              <h3>Exosome / PPI pipeline</h3>
+              <p>Deep-learning pipeline (PyTorch, ESM2 embeddings) for protein&ndash;protein interaction binding-affinity classification.</p>
+              <a href="https://github.com/giangpth/Exosome" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+            </article>
+            <article class="project">
+              <h3>ProMI</h3>
+              <p>Automated workflow using AlphaFold2 and molecular dynamics to predict the effect of mutations on protein&ndash;ligand binding affinity (MSc thesis).</p>
+              <a href="https://unipisa.github.io/ProMI/" target="_blank" rel="noopener">View project &rarr;</a>
+            </article>
+          </div>
+        </div>
+      </section>
 
-<section id="contact">
-  <h2>Contact</h2>
-  <p>Email: <a href="mailto:tranhuong.giangpham@phd.unipi.it" class="email-link">tranhuong.giangpham@phd.unipi.it</a> 
-    or <a href="mailto:giangphamtranhuong@gmail.com" class="email-link">giangphamtranhuong@gmail.com</a></p>
-  <p>LinkedIn: <a href="https://www.linkedin.com/in/giangphamtranhuong/" class="link">LinkedIn Profile</a></p>
-  <p>Github: <a href="https://github.com/giangpth" class="link">Github</a></p>
-</section>
+      <section id="cv">
+        <div class="section-card">
+          <div class="cv-row">
+            <div>
+              <h2>Curriculum Vitae</h2>
+              <p>A full record of my education, experience, publications, and academic activities is available in my CV.</p>
+            </div>
+            <div>
+              <a class="btn btn-primary" href="CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<footer>
-  <p>&copy; 2024 Giang Pham. All rights reserved.</p>
-</footer>
+      <section id="contact">
+        <div class="section-card">
+          <div class="section-header">
+            <h2>Contact</h2>
+            <p class="section-lead">Feel free to get in touch about research, collaborations, or questions.</p>
+          </div>
+          <div class="contact-grid">
+            <div class="contact-item">
+              <span class="contact-label">Email</span>
+              <a href="mailto:tranhuong.giangpham@phd.unipi.it">tranhuong.giangpham@phd.unipi.it</a><br>
+              <a href="mailto:giangphamtranhuong@gmail.com" style="font-size:0.86rem; color:#655a75;">giangphamtranhuong@gmail.com</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">GitHub</span>
+              <a href="https://github.com/giangpth" target="_blank" rel="noopener">github.com/giangpth</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">LinkedIn</span>
+              <a href="https://www.linkedin.com/in/giangphamtranhuong/" target="_blank" rel="noopener">linkedin.com/in/giangphamtranhuong</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <p>&copy; 2026 Giang Pham. All rights reserved.</p>
+        <p>Last updated: December 2026</p>
+      </div>
+    </div>
+  </footer>
 
 </body>
 </html>
